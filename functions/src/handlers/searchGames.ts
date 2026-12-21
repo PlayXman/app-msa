@@ -23,12 +23,12 @@ export const searchGames = onCall<
   logger.info(`Searching games for query: ${query}`);
 
   logger.debug("Creating IGDB client");
-  const igdnClient = await createIgdbClient();
+  const igdbClient = await createIgdbClient();
 
   try {
     logger.debug("Sending search request to IGDB");
     // @see https://api-docs.igdb.com/?javascript#game
-    const { data } = await igdnClient
+    const { data } = await igdbClient
       .fields(standardGameFields)
       .search(query)
       .where([
