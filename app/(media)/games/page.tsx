@@ -8,21 +8,7 @@ import PageLayout, {
   Props as PageLayoutProps,
 } from "@/app/(media)/_components/PageLayout";
 import { MAIN_COLOR } from "@/app/(media)/games/color";
-import GameCloudFunctions from "@/models/services/GameCloudFunctions";
-
-/**
- * Search for new items.
- */
-const handleNewItemsSearch: PageLayoutProps["onSearch"] = async (
-  searchText,
-) => {
-  if (!searchText) {
-    return [];
-  }
-
-  const gameDataProvider = new GameCloudFunctions();
-  return gameDataProvider.searchGames(searchText);
-};
+import { handleNewItemsSearch } from "@/app/(media)/games/handleNewItemsSearch";
 
 /**
  * Generate extra actions for each item in the grid.

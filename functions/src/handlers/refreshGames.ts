@@ -27,12 +27,12 @@ export const refreshGames = onCall<
   logger.info(`Searching games by ID: ${igdbIdsString}`);
 
   logger.debug("Creating IGDB client");
-  const igdnClient = await createIgdbClient();
+  const igdbClient = await createIgdbClient();
 
   try {
     logger.debug("Sending 'search' request to IGDB");
     // @see https://api-docs.igdb.com/?javascript#game
-    const { data } = await igdnClient
+    const { data } = await igdbClient
       .fields(standardGameFields)
       .where([`id = (${igdbIdsString})`])
       .limit(500) // https://api-docs.igdb.com/?javascript#pagination

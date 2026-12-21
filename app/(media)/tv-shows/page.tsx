@@ -1,26 +1,10 @@
 "use client";
 
 import React from "react";
-import { Tmdb } from "@/models/services/Tmdb";
 import TvShow from "@/app/(media)/tv-shows/TvShow";
-import PageLayout, {
-  Props as PageLayoutProps,
-} from "@/app/(media)/_components/PageLayout";
+import PageLayout from "@/app/(media)/_components/PageLayout";
 import { MAIN_COLOR } from "@/app/(media)/tv-shows/color";
-
-/**
- * Search for new items.
- */
-const handleNewItemsSearch: PageLayoutProps["onSearch"] = async (
-  searchText,
-) => {
-  if (!searchText) {
-    return [];
-  }
-
-  const tmdb = new Tmdb();
-  return tmdb.searchTvShows(searchText);
-};
+import { handleNewItemsSearch } from "@/app/(media)/tv-shows/handleNewItemsSearch";
 
 export default function Page() {
   return (

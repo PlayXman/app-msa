@@ -2,25 +2,9 @@
 
 import React from "react";
 import Movie from "@/app/(media)/movies/Movie";
-import { Tmdb } from "@/models/services/Tmdb";
-import PageLayout, {
-  Props as PageLayoutProps,
-} from "@/app/(media)/_components/PageLayout";
+import PageLayout from "@/app/(media)/_components/PageLayout";
 import { MAIN_COLOR } from "@/app/(media)/movies/color";
-
-/**
- * Search for new items.
- */
-const handleNewItemsSearch: PageLayoutProps["onSearch"] = async (
-  searchText,
-) => {
-  if (!searchText) {
-    return [];
-  }
-
-  const tmdb = new Tmdb();
-  return tmdb.searchMovies(searchText);
-};
+import { handleNewItemsSearch } from "@/app/(media)/movies/handleNewItemsSearch";
 
 export default function Page() {
   return (
