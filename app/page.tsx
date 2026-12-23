@@ -1,19 +1,15 @@
 "use client";
 
 import React, { useCallback, useEffect, useReducer } from "react";
-import {
-  Container,
-  Grid,
-  SxProps,
-  TextField,
-  TextFieldProps,
-  Typography,
-} from "@mui/material";
+import { Container, Grid, SxProps, Typography } from "@mui/material";
 import { QUICK_SEARCH_URL_PROPERTY_NAME } from "@/app/(media)/_components/AppBar/AddMediaButton";
 import TvShowsNavigationButton from "@/app/(media)/tv-shows/NavigationButton";
 import MoviesNavigationButton from "@/app/(media)/movies/NavigationButton";
 import GamesNavigationButton from "@/app/(media)/games/NavigationButton";
 import BooksNavigationButton from "@/app/(media)/books/NavigationButton";
+import SearchField, {
+  Props as SearchFieldProps,
+} from "@/app/_components/SearchField";
 
 const containerSx: SxProps = {
   justifyContent: "center",
@@ -41,9 +37,8 @@ export default function Page() {
   }, []);
 
   const handleSearchChange = useCallback<
-    NonNullable<TextFieldProps["onChange"]>
-  >((event) => {
-    const value = event.target.value;
+    NonNullable<SearchFieldProps["onChange"]>
+  >((value) => {
     quickSearchDispatch(value);
   }, []);
 
@@ -58,11 +53,9 @@ export default function Page() {
           </Grid>
           <Grid size={{ sm: 3 }} sx={hideOnMobileSx} />
           <Grid size={{ xs: 12, sm: 6 }}>
-            <TextField
-              type="search"
+            <SearchField
               placeholder="Quick add..."
               fullWidth
-              name={QUICK_SEARCH_URL_PROPERTY_NAME}
               onChange={handleSearchChange}
               value={quickSearchValue}
             />

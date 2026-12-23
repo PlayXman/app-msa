@@ -2,7 +2,6 @@ import React, {
   SubmitEventHandler,
   useCallback,
   useEffect,
-  useRef,
   useState,
 } from "react";
 import {
@@ -10,10 +9,7 @@ import {
   Box,
   Container,
   Drawer,
-  InputAdornment,
   SxProps,
-  TextField,
-  TextFieldProps,
   Theme,
   Toolbar,
   Typography,
@@ -21,7 +17,6 @@ import {
 import {
   Add as AddIcon,
   Close as CloseIcon,
-  Clear as ClearIcon,
   AddCircle as AddCircleIcon,
 } from "@mui/icons-material";
 import IconButton from "@/components/IconButton";
@@ -34,6 +29,9 @@ import { ITEM_WIDTH } from "@/app/(media)/_components/MediaGrid/MediaGrid";
 import { useMediaContext } from "@/app/(media)/_components/MediaContext";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { openNewTab } from "@/models/utils/urlHelpers";
+import SearchField, {
+  Props as SearchFieldProps,
+} from "@/app/_components/SearchField";
 
 const buttonSx: SxProps<Theme> = {
   bgcolor: "secondary.main",
@@ -76,12 +74,6 @@ const searchFieldFormSx: SxProps<Theme> = {
   },
   zIndex: "appBar",
 };
-const searchFieldSx: SxProps<Theme> = {
-  borderRadius: "999px",
-  paddingLeft: 1,
-  background: `rgba(32, 32, 32, 0.95)`,
-  boxShadow: (theme) => theme.shadows["8"],
-};
 
 import { QUICK_SEARCH_URL_PROPERTY_NAME } from "@/app/_components/quickSearchReducer";
 export { QUICK_SEARCH_URL_PROPERTY_NAME };
@@ -94,7 +86,6 @@ export interface Props {
 }
 
 export default function AddMediaButton({ onSearch }: Props) {
-  const searchFieldRef = useRef<HTMLDivElement>(null);
   /** Is the dialog opened for the first time? */
   const [firstOpen, setFirstOpen] = useState(true);
   const [searchText, setSearchText] = useState("");
@@ -129,13 +120,9 @@ export default function AddMediaButton({ onSearch }: Props) {
   }, [router, urlPathname]);
 
   const handleSearchChange = useCallback<
-    NonNullable<TextFieldProps["onChange"]>
-  >((event) => {
-    setSearchText(event.target.value);
-  }, []);
-  const handleClearSearch = useCallback(() => {
-    setSearchText("");
-    searchFieldRef.current?.focus();
+    NonNullable<SearchFieldProps["onChange"]>
+  >((value) => {
+    setSearchText(value);
   }, []);
   const handleSubmitSearch = useCallback<SubmitEventHandler>(
     async (event) => {
@@ -225,29 +212,13 @@ export default function AddMediaButton({ onSearch }: Props) {
               onSubmit={handleSubmitSearch}
               sx={searchFieldFormSx}
             >
-              <TextField
+              <SearchField
                 placeholder="Search title..."
-                type="search"
-                margin="none"
                 color="secondary"
-                variant="outlined"
                 autoFocus
                 fullWidth
                 value={searchText}
                 onChange={handleSearchChange}
-                slotProps={{
-                  input: {
-                    inputRef: searchFieldRef,
-                    sx: searchFieldSx,
-                    endAdornment: searchText.length ? (
-                      <InputAdornment position="end">
-                        <IconButton onClick={handleClearSearch}>
-                          <ClearIcon />
-                        </IconButton>
-                      </InputAdornment>
-                    ) : null,
-                  },
-                }}
               />
             </Box>
 
