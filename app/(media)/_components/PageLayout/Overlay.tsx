@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, SxProps, Theme } from "@mui/material";
 import AppBar, { Props as AppBarProps } from "@/app/(media)/_components/AppBar";
+import MediaListStats from "@/app/(media)/_components/PageLayout/MediaListStats";
 import Alphabet, {
   SX_WIDTH as alphabetWidth,
 } from "@/app/(media)/_components/Alphabet/Alphabet";
@@ -51,6 +52,7 @@ export default function Overlay({ onSearch, extraActions }: Props) {
   return (
     <Box sx={rootSx}>
       <Box component="main" sx={contentSx}>
+        <MediaListStats />
         <MediaGrid extraActions={extraActions} />
       </Box>
       <Box sx={alphabetContainerSx}>

@@ -1,4 +1,4 @@
-import Media from "@/models/Media";
+import Media, { Status } from "@/models/Media";
 import { createContext, Dispatch, useContext } from "react";
 import { ReducerActions } from "@/app/(media)/_components/MediaContext/useContextData";
 
@@ -38,4 +38,20 @@ export function useMediaContext() {
  */
 export function toMediaList(items: MediaContextItem[]): Media[] {
   return items.map((i) => i.model);
+}
+
+/** Summarize the whole list, including items hidden by filters. */
+export function getListStats(items: MediaContextItem[]) {
+  let owned = 0;
+  let released = 0;
+  for (const { model } of items) {
+    if (model.status === Status.OWNED) {
+      owned++;
+    }
+    if (model.isReleased) {
+      released++;
+    }
+  }
+
+  return { total: items.length, owned, released };
 }

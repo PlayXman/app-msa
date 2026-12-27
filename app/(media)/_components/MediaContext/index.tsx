@@ -11,6 +11,7 @@ import {
 
 // Context
 export {
+  getListStats,
   useMediaContext,
   toMediaList,
   type Model,
