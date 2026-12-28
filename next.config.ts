@@ -14,4 +14,8 @@ export default withSerwist({
   images: {
     unoptimized: true,
   },
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false
+  }
 });
