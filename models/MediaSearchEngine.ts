@@ -16,6 +16,9 @@ export class MediaSearchEngine {
 
   /**
    * Searches the media items in search index.
+   *
+   * Note that the `isReleased` might get stale if the index is created right before the current time progresses after the item release date.
+   *
    * @param query Search query.
    * @returns List of media items matching the query. Returns empty list if no items match the query. And returns null if the search query is empty.
    */
